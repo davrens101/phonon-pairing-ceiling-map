@@ -1,3 +1,7 @@
+Maintained by Davis Rens (author). Originally published as SuperMatics-Inc/phonon-pairing-ceiling-map; archived copy with full history. Licence unchanged.
+
+Zenodo: <https://doi.org/10.5281/zenodo.24406996>
+
 # Rigorous ceilings on phonon-mediated pairing: a map from Eliashberg theory to the Holstein model
 
 Upper bounds can rule out phonon-mediated pairing above a temperature without locating an actual transition. This paper separates two questions: when pairing can begin on a specified Eliashberg normal branch, and when local pair correlations can persist in the full lattice model. In the Holstein model, the tighter on-site bound changes with phonon energy and hopping strength, as the map below shows. A bound proportional to the phonon energy at fixed hopping and relaxation energy remains a conjecture.
