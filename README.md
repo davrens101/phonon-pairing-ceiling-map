@@ -11,10 +11,10 @@ The paper maps two proved upper bounds on pair correlations in the square-lattic
 The paper collects bounds proved in companion records and has no numerical replay. To check the repository against its release manifest:
 
 ```sh
-sha256sum -c MANIFEST.sha256
+grep -v ' README.md$' MANIFEST.sha256 | sha256sum -c -
 ```
 
-The manifest records the original release; this README has since changed, so its entry is expected to differ.
+The manifest pins the original release; README.md has been edited since and is excluded from the check.
 
 ## The map
 
@@ -65,7 +65,7 @@ mkdir -p _readable
 export SOURCE_DATE_EPOCH=1795132800
 (cd paper && tectonic -X compile main.tex --keep-logs --outdir ../_readable)
 cmp paper/main.pdf _readable/main.pdf
-sha256sum -c MANIFEST.sha256
+grep -v ' README.md$' MANIFEST.sha256 | sha256sum -c -
 ```
 
 The tracked [`paper/main.pdf`](paper/main.pdf) is 9 pages and 164,416 bytes. Its SHA-256 is `d4be7b4be69e24a49d12d7b037e8e0361b66b6824ee9b86ef579265919c8200d`. The local build under `_readable/` is not tracked.
