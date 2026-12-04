@@ -11,10 +11,10 @@ The paper maps two proved upper bounds on pair correlations in the square-lattic
 The paper collects bounds proved in companion records and has no numerical replay. To check the repository against its release manifest:
 
 ```sh
-grep -v ' README.md$' MANIFEST.sha256 | sha256sum -c -
+grep -vE '  (README\.md|CITATION\.cff|\.github/workflows/ci\.yml)$' MANIFEST.sha256 | sha256sum -c --strict -
 ```
 
-The manifest pins the original release; README.md has been edited since and is excluded from the check.
+This checks the current research files, excluding the live README, citation and workflow. CI also verifies the full manifest from the [reviewed snapshot](https://github.com/davrens101/phonon-pairing-ceiling-map/tree/561e2bb24dfedbfeb6fc4575517cc98c007605f3).
 
 ## The map
 
@@ -32,21 +32,26 @@ Here $t$ is bare nearest-neighbour hopping, $U$ is oscillator relaxation energy,
 | On-site pair ceiling of $2^{27}t^2/U$ for the temperature in energy units | Spinful nearest-neighbour Holstein on periodic square tori of side at least four, with one harmonic oscillator per site, no direct electron interaction, $t\geq0$, $U>0$ and $T>0$. Distinct sites, $\beta t^2/U\leq 2^{-27}$, every positive phonon energy, any real common chemical potential, no separate $t/U$ cutoff. Also translation-invariant limits of periodic canonical states at total density tending to a value in $(0,2)$, or balanced separately fixed spin sectors with both densities tending to the same value in $(0,1)$. No finite-volume canonical bound. | proved |
 | Pair ceiling linear in phonon energy | Spinful square-lattice Holstein at fixed positive hopping and relaxation energy and fixed regular density strictly between zero and two, for all sufficiently small positive phonon energies. | open |
 
-Research record: [Rigorous ceilings on phonon-mediated pairing: a map from Eliashberg theory to the Holstein model](https://supermatics.io/research/phonon-mediated-pairing-ceiling-map).
+### Repositories behind the map
+
+| If you want to inspect | Start here |
+| --- | --- |
+| Centered and causal Eliashberg branches | [Multipoint ceiling](https://github.com/davrens101/multipoint-eliashberg-ceiling) and [centered multichannel ceiling](https://github.com/davrens101/centered-multichannel-eliashberg-ceiling) |
+| Holstein clustering at low phonon frequency | [Two-thirds-power pair bound](https://github.com/davrens101/two-thirds-pair-bound) and [slow-phonon suppression](https://github.com/davrens101/slow-phonon-pair-suppression) |
+| Holstein bounds at strong coupling and what remains open | [Strong-coupling bound](https://github.com/davrens101/holstein-strong-coupling-pair-bound) and [full-Gibbs obstructions](https://github.com/davrens101/holstein-full-gibbs-obstructions) |
 
 Davis Rens  
 [ORCID 0000-0001-5839-5197](https://orcid.org/0000-0001-5839-5197)
 
 Corresponding email: [davisrens@gmail.com](mailto:davisrens@gmail.com).
 
-Paper DOI: [10.5281/zenodo.24406996](https://doi.org/10.5281/zenodo.24406996).  
-Source repository: https://github.com/SuperMatics-Inc/phonon-pairing-ceiling-map
+Paper DOI: [10.5281/zenodo.24406996](https://doi.org/10.5281/zenodo.24406996).
 
 ## Scope and evidence
 
 The preprint collects released upper bounds on phonon-mediated pairing into one map and states the missing step as a conjecture. In linearized Eliashberg theory it records successive moment ceilings, with coefficients $\sqrt{6466219/3576050}/(2\pi)$, $\sqrt{377/250}/(2\pi)$, and then $\sqrt{41/30}/(2\pi)$ and $\sqrt{45/32}/(2\pi)$ on centered and causal branches of the stated finite-channel classes. For the spinful square-lattice Holstein model it records an implicit two-thirds-power clustering threshold in the phonon frequency and a frequency-uniform pair-temperature ceiling proportional to t squared over U for the on-site pair field, and takes the smaller of the two as a regime map. A low-frequency strip remains in which neither proved route supplies a linear-in-frequency ceiling. The remaining determinantal, gap-conditioned and defect-insertion routes are summarized with their own limits. The linear step is stated strictly as a conjecture.
 
-Nothing here is a many-body transition temperature, a measurement, or a claim about a material. The paper makes no prediction about realized pair order and no claim about patentability.
+Nothing here is a many-body transition temperature, a measurement, or a claim about a material. The paper makes no prediction about realized pair order.
 
 The multipoint and energy-dependent DOS bounds in Table 1 use a baseline normal kernel with the attractive pairing envelope's transfer. The reflected solution uses the total normal kernel, which must dominate the envelope after odd folding. Any added normal cost need only be nonnegative after folding and may be zero. The Holstein crossover compares ceilings in units of $t$ at fixed $t/U$.
 
@@ -54,7 +59,7 @@ The multipoint and energy-dependent DOS bounds in Table 1 use a baseline normal 
 
 - [`paper/main.pdf`](paper/main.pdf) is the manuscript PDF. [`paper/main.tex`](paper/main.tex) and [`paper/refs.bib`](paper/refs.bib) are its TeX source and bibliography.
 - `ADMITTED.sha256` and `source-delta.diff` document the original release; see [BUILD.md](BUILD.md) for provenance and build instructions.
-- `MANIFEST.sha256` pins the original release files; the README has since changed.
+- `MANIFEST.sha256` pins the reviewed snapshot; see [Verify it](#verify-it) for the live-tree integrity check.
 
 This paper has no supplement record and ships no numerical replay. It quotes the bounds from companion records, whose certificates or replays live with those records. It then equates the two on-site Holstein thresholds to compute the exact crossover plotted above. The figure generator evaluates that closed-form expression without external data.
 
@@ -65,7 +70,6 @@ mkdir -p _readable
 export SOURCE_DATE_EPOCH=1795132800
 (cd paper && tectonic -X compile main.tex --keep-logs --outdir ../_readable)
 cmp paper/main.pdf _readable/main.pdf
-grep -v ' README.md$' MANIFEST.sha256 | sha256sum -c -
 ```
 
 The tracked [`paper/main.pdf`](paper/main.pdf) is 9 pages and 164,416 bytes. Its SHA-256 is `d4be7b4be69e24a49d12d7b037e8e0361b66b6824ee9b86ef579265919c8200d`. The local build under `_readable/` is not tracked.
@@ -77,3 +81,5 @@ The GitHub Actions workflow checks the source manifest, builds the PDF with Tect
 The manuscript text in `paper/` is distributed under CC-BY-4.0 through the paper record. The repository documentation uses Apache-2.0.
 
 AI agents generated the proofs, code and drafts under D. Rens' direction. Separate AI agents did the independent reviews. This preprint has not been peer reviewed.
+
+AI agents drafted code, proofs and manuscripts under my review; disclosed in each paper.
