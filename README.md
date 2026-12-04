@@ -1,8 +1,22 @@
-Maintained by Davis Rens (author). Originally published as SuperMatics-Inc/phonon-pairing-ceiling-map; archived copy with full history. Licence unchanged.
+# Rigorous ceilings on phonon-mediated pairing
 
-Zenodo: <https://doi.org/10.5281/zenodo.24406996>
+The paper maps two proved upper bounds on pair correlations in the square-lattice Holstein model; neither proves a linear ceiling at low phonon frequency.
 
-# Rigorous ceilings on phonon-mediated pairing: a map from Eliashberg theory to the Holstein model
+**Preprint, sole author, not peer reviewed.**
+
+[Paper (Zenodo)](https://doi.org/10.5281/zenodo.24406996)
+
+## Verify it
+
+The paper collects bounds proved in companion records and has no numerical replay. To check the repository against its release manifest:
+
+```sh
+grep -v ' README.md$' MANIFEST.sha256 | sha256sum -c -
+```
+
+The manifest pins the original release; README.md has been edited since and is excluded from the check.
+
+## The map
 
 Upper bounds can rule out phonon-mediated pairing above a temperature without locating an actual transition. This paper separates two questions: when pairing can begin on a specified Eliashberg normal branch, and when local pair correlations can persist in the full lattice model. In the Holstein model, the tighter on-site bound changes with phonon energy and hopping strength, as the map below shows. A bound proportional to the phonon energy at fixed hopping and relaxation energy remains a conjecture.
 
@@ -21,7 +35,6 @@ Here $t$ is bare nearest-neighbour hopping, $U$ is oscillator relaxation energy,
 Research record: [Rigorous ceilings on phonon-mediated pairing: a map from Eliashberg theory to the Holstein model](https://supermatics.io/research/phonon-mediated-pairing-ceiling-map).
 
 Davis Rens  
-SuperMatics Inc.  
 [ORCID 0000-0001-5839-5197](https://orcid.org/0000-0001-5839-5197)
 
 Corresponding email: [davisrens@gmail.com](mailto:davisrens@gmail.com).
@@ -41,7 +54,7 @@ The multipoint and energy-dependent DOS bounds in Table 1 use a baseline normal 
 
 - [`paper/main.pdf`](paper/main.pdf) is the manuscript PDF. [`paper/main.tex`](paper/main.tex) and [`paper/refs.bib`](paper/refs.bib) are its TeX source and bibliography.
 - `ADMITTED.sha256` and `source-delta.diff` document the original release; see [BUILD.md](BUILD.md) for provenance and build instructions.
-- `MANIFEST.sha256` pins each file in this repository except itself.
+- `MANIFEST.sha256` pins the original release files; the README has since changed.
 
 This paper has no supplement record and ships no numerical replay. It quotes the bounds from companion records, whose certificates or replays live with those records. It then equates the two on-site Holstein thresholds to compute the exact crossover plotted above. The figure generator evaluates that closed-form expression without external data.
 
@@ -52,7 +65,7 @@ mkdir -p _readable
 export SOURCE_DATE_EPOCH=1795132800
 (cd paper && tectonic -X compile main.tex --keep-logs --outdir ../_readable)
 cmp paper/main.pdf _readable/main.pdf
-sha256sum -c MANIFEST.sha256
+grep -v ' README.md$' MANIFEST.sha256 | sha256sum -c -
 ```
 
 The tracked [`paper/main.pdf`](paper/main.pdf) is 9 pages and 164,416 bytes. Its SHA-256 is `d4be7b4be69e24a49d12d7b037e8e0361b66b6824ee9b86ef579265919c8200d`. The local build under `_readable/` is not tracked.
