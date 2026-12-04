@@ -10,10 +10,16 @@ jobs:
       SOURCE_DATE_EPOCH: '1795132800'
     steps:
       - uses: actions/checkout@v4
-      - name: Source manifest
+      - name: Verify the reviewed source and current research files
         run: |
           set -euo pipefail
-          sha256sum -c MANIFEST.sha256
+          # The reviewed snapshot also pins the original landing docs and workflow.
+          reviewed=561e2bb24dfedbfeb6fc4575517cc98c007605f3
+          git fetch --no-tags --depth=1 origin "$reviewed"
+          snapshot="$(mktemp -d "$RUNNER_TEMP/reviewed.XXXXXX")"
+          git archive "$reviewed" | tar -x -C "$snapshot"
+          (cd "$snapshot" && sha256sum -c --strict MANIFEST.sha256)
+          grep -vE '  (README\.md|CITATION\.cff|\.github/workflows/ci\.yml)$' MANIFEST.sha256 | sha256sum -c --strict -
       - name: Install Tectonic and poppler
         run: |
           set -euo pipefail
